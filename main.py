@@ -83,7 +83,44 @@ rows = con.execute(
 
 for row in rows:
     print(row)
+print("\nИЗМЕНЕНИЕ ЗАПИСИ:")
 
+record_id = 1
+new_value = 28
+
+con.execute(
+    "UPDATE rooms SET value = ? WHERE id = ?",
+    (new_value, record_id)
+)
+
+con.commit()
+
+print(con.execute(
+    "SELECT * FROM rooms WHERE id = ?",
+    (record_id,)
+).fetchone())
+print("\nУДАЛЕНИЕ ЗАПИСИ:")
+
+record_id = 8
+
+con.execute(
+    "DELETE FROM rooms WHERE id = ?",
+    (record_id,)
+)
+
+con.commit()
+print("\nИТОГОВАЯ ТАБЛИЦА:")
+
+rows = con.execute(
+    "SELECT * FROM rooms ORDER BY id"
+).fetchall()
+
+for row in rows:
+    print(row)
+
+con.close()
+
+print("\nСоединение с базой данных закрыто.")
 
 
 # Шаг 3. Вывод всех записей
